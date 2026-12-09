@@ -26,7 +26,7 @@ public abstract class Product{
 
     }
     public String getDetails(){
-        return String.format("[%s] %-12s %-28s KES%,10.2f", getCategory(),  getName(), getUnitPrice());
+        return String.format("[%s] %-12s %-28s KES %,10.2f",id , getCategory(), name, getUnitPrice());
     }
 
     @Override public String toString(){return name + " (" + getCategory() + ") - KES" + getUnitPrice();}

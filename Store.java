@@ -7,12 +7,12 @@ public class Store{
     private final Map<String, Product> catalogue = new LinkedHashMap<>();
     private final Map<String, Customer> customers =  new LinkedHashMap<>();
 
-    public Customer registerCustomer(String name, String email, boolean loyalty){
+    public Customer registerCustomer(String name, String email, boolean loyaltyMember){
         for (Customer c : customers.values())
             if(c.getEmail().equalsIgnoreCase(email))
-                throw new IllegalArgumentException("Email already registered" + email);
+                throw new IllegalArgumentException("Email already registered: " + email);
 
-        Customer c = new Customer(name, email, loyalty);
+        Customer c = new Customer(name, email, loyaltyMember);
         customers.put(c.getId(), c);
         return c;
     }

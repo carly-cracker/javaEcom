@@ -1,10 +1,10 @@
 public class PhysicalProduct extends Product{
     public static final double VAT_RATE = 0.16;
 
-    private final int stock;
+    private int stock;
     private final double weightKg;
 
-    public PhysicalProduct(String id, String name, double basePrice, int stock, double weightKg){
+    public PhysicalProduct(String name, double basePrice, int stock, double weightKg){
         super("PH", name, basePrice);
         this.stock = stock;
         this.weightKg = weightKg;
