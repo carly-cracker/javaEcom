@@ -1,0 +1,12 @@
+# Compiled Java
+*.class
+out/
+
+# IntelliJ / editors
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
