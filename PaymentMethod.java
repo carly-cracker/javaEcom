@@ -1,6 +1,6 @@
-public interface PaymentMethod{
+public interface PaymentMethod {
     String getName();
-    String pay(double amount);
+    PaymentResult pay(double amount);
 
     default boolean canPayForDigitalOnlyOrder() { return true; }
 }

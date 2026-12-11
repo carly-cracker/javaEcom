@@ -1,7 +1,11 @@
+import java.time.LocalDateTime;
 import java.util.*;
 
-public class Order{
+public class Order {
+    public enum Status { CREATED, PAID, PAYMENT_FAILED }
+
     private static int counter = 0;
+
     private final String id;
     private final Customer customer;
     private final List<CartItem> items;
@@ -11,24 +15,37 @@ public class Order{
     private final double discountTotal;
     private final double deliveryCost;
     private final double total;
+    private final LocalDateTime createdAt = LocalDateTime.now();
 
-    public Order(Customer customer, List<CartItem> cartItems, DeliveryMethod delivery, List<DiscountPolicy> policies){
+    private Status status = Status.CREATED;      
+    private String paymentName;                  
+    private PaymentResult paymentResult;         
+
+    public Order(Customer customer, List<CartItem> cartItems, DeliveryMethod delivery,
+                 List<DiscountPolicy> policies) {
         this.id = "ORD-" + String.format("%04d", ++counter);
         this.customer = customer;
         this.items = new ArrayList<>(cartItems);
         this.delivery = delivery;
+
         double sub = 0;
         for (CartItem i : items) sub += i.getLineTotal();
         this.subtotal = sub;
 
         double disc = 0;
-        for (DiscountPolicy p : policies) {                       // polymorphism over the interface
+        for (DiscountPolicy p : policies) {
             double amount = p.calculate(customer, subtotal, items);
             if (amount > 0) { appliedDiscounts.put(p.getName(), amount); disc += amount; }
         }
         this.discountTotal = Math.min(disc, subtotal);
         this.deliveryCost = delivery.calculateCost(items);
         this.total = subtotal - discountTotal + deliveryCost;
+    }
+
+    public void recordPayment(String methodName, PaymentResult result) {
+        this.paymentName = methodName;
+        this.paymentResult = result;
+        this.status = result.isSuccess() ? Status.PAID : Status.PAYMENT_FAILED;
     }
 
     public String getId() { return id; }
@@ -40,6 +57,10 @@ public class Order{
     public double getDiscountTotal() { return discountTotal; }
     public double getDeliveryCost() { return deliveryCost; }
     public double getTotal() { return total; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public Status getStatus() { return status; }
+    public String getPaymentName() { return paymentName; }
+    public PaymentResult getPaymentResult() { return paymentResult; }
 
     public void printSummary() {
         System.out.println("ORDER " + id + " for " + customer.getName());
@@ -52,5 +73,4 @@ public class Order{
         System.out.printf("  %-42s %,12.2f%n", "Delivery: " + delivery.getName() + " (" + delivery.getEstimate() + ")", deliveryCost);
         System.out.printf("  %-42s %,12.2f%n", "TOTAL (KES)", total);
     }
-    
 }
