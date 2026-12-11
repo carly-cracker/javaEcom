@@ -5,6 +5,7 @@ public class Customer{
     private final String name;
     private final String email;
     private final boolean loyaltyMember;
+    private final ShoppingCart cart = new ShoppingCart();
 
 
     public Customer(String name, String email, boolean loyaltyMember){
@@ -20,5 +21,6 @@ public class Customer{
     public String getName(){return name;}
     public String getEmail(){return email;}
     public boolean isLoyaltyMember(){return loyaltyMember;} 
+    public ShoppingCart getCart() { return cart; }
 
 }
