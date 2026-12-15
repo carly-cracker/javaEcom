@@ -27,6 +27,10 @@ public class Main {
         System.out.println("\n>>> Order 1: Amina pays with M-Pesa, express delivery");
         Order o1 = store.placeOrder(amina, new ExpressDelivery(), new MpesaPayment("0712345678"));
         System.out.println(Receipt.generate(o1));
+        Product netflix = new SubscriptionProduct("Netflix Premium", 1_100, 3);
+        store.addProduct(netflix);
+        // ...
+        brian.getCart().add(netflix, 1);   
 
         // Brian: digital + subscription only, pays by card (delivery auto-switches to email)
         brian.getCart().add(course, 1);
